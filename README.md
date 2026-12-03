@@ -44,33 +44,3 @@ Open the address Vite prints, typically `http://localhost:5173`. Select **Start 
 ### Full backend
 
 The React app uses the FastAPI backend when it is reachable and falls back to the proxy otherwise. The full backend adds WebSocket streaming, persistent simulation records, and training tools. See the [backend guide](simworld/README.md) for Docker, PostgreSQL, Redis, and dashboard setup. Copy [the frontend environment template](.env.example) to `.env` if you need custom endpoint URLs.
-
-## Deploy the web demo on Render
-
-Push this release to GitHub, then connect the repository to a [Render Web Service](https://render.com/docs/web-services).
-
-| Setting | Value |
-| --- | --- |
-| Branch | `main` |
-| Runtime | Node |
-| Build command | `npm ci && npm run build` |
-| Start command | `npm run proxy` |
-| Environment variable | `VITE_API_URL=/backend` |
-
-The web service serves the built app and proxies NVIDIA requests on the same domain. Visitors supply their own keys in Simworld. This configuration runs the demo in proxy mode. Use the full backend for persistent simulations or the training dashboard.
-
-## Project layout
-
-| Path | What it contains |
-| --- | --- |
-| `src/` | React workspace, agent review, live simulation, and PDF export |
-| `server.js` | Local Express proxy for NVIDIA inference requests |
-| `simworld/backend/` | FastAPI app, simulation engine, and persistence |
-| `simworld/dashboard/` | Training monitor |
-| `simworld/pipeline/`, `simworld/training/` | Dataset preparation and fine-tuning tools |
-
-Run `npm run lint` to check the frontend and `npm run build` to produce the static bundle.
-
-The animated ASCII background uses [React Bits Gradient ASCII](https://reactbits.dev/backgrounds/gradient-ascii), distributed with its [upstream notice](docs/licenses/react-bits.md).
-
-Samsung One is used when installed locally. Otherwise the app uses the system font.

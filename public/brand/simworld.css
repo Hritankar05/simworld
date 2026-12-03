@@ -1,0 +1,22 @@
+.simworld-logo {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  flex: 0 0 auto;
+  width: clamp(112px, 14vw, 160px);
+  aspect-ratio: 4.4;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.simworld-logo img {
+  position: absolute;
+  top: 50%;
+  left: 48.5%;
+  display: block;
+  width: 119%;
+  max-width: none;
+  height: auto;
+  filter: contrast(1.18);
+  transform: translate(-50%, -55%);
+}

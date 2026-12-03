@@ -24,9 +24,17 @@ export function WorkspaceHeader({ phase, backendOnline, onChangeKey }) {
       ) : phase !== 'welcome' && (
         <span className="connection-status"><i data-state={backendOnline === null ? 'pending' : phase === 'connect' ? 'setup' : 'ready'} />{backendOnline === null ? 'Checking services' : phase === 'connect' ? 'Setup required' : backendOnline ? 'Backend mode' : 'Local proxy mode'}</span>
       )}
-      <div className="developer-credit">
-        <span>Developed by</span>
-        <img src="/brand/hritankar-das-signature.png" width="2171" height="724" alt="Hritankar Das" />
+      <div className="workspace-header-end">
+        <a className="social-link" href="https://github.com/Hritankar05/simworld" aria-label="Simworld on GitHub" title="Simworld on GitHub">
+          <Icon name="github" size={21} />
+        </a>
+        <a className="social-link" href="https://www.linkedin.com/in/hritankardas/" aria-label="Hritankar Das on LinkedIn" title="Hritankar Das on LinkedIn">
+          <Icon name="linkedin" size={21} />
+        </a>
+        <div className="developer-credit">
+          <span>Developed by</span>
+          <img src="/brand/hritankar-das-signature.png" width="2171" height="724" alt="Hritankar Das" />
+        </div>
       </div>
     </header>
   );
